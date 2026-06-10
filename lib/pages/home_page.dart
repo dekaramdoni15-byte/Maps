@@ -8,7 +8,7 @@ import 'pertemuan5_page.dart';
 import 'pertemuan6_page.dart';
 import 'pertemuan7_page.dart';
 import 'pertemuan8_page.dart';
-import 'pertemuan9_page.dart'; // ← TAMBAH INI
+import 'pertemuan9_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -32,9 +32,37 @@ class _HomePageState extends State<HomePage> {
       const Pertemuan6Page(),
       const Pertemuan7Page(),
       const Pertemuan8Page(),
-      const Pertemuan9Page(),  // ← TAMBAH INI
+      const Pertemuan9Page(),
       const ProfilePage(),
     ];
+  }
+
+  void _onMenuSelected(String value) {
+    switch (value) {
+      case 'pengaturan':
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Pengaturan diklik')),
+        );
+        break;
+      case 'profil':
+        setState(() => _currentIndex = 7);
+        break;
+      case 'bantuan':
+        showDialog(
+          context: context,
+          builder: (_) => AlertDialog(
+            title: const Text('Bantuan'),
+            content: const Text('Ini adalah aplikasi UTS Mobile Programming.'),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('OK'),
+              ),
+            ],
+          ),
+        );
+        break;
+    }
   }
 
   @override
@@ -44,6 +72,44 @@ class _HomePageState extends State<HomePage> {
         title: const Text("UTS Mobile Programming"),
         backgroundColor: Colors.blue,
         foregroundColor: Colors.white,
+        actions: [
+          PopupMenuButton<String>(
+            icon: const Icon(Icons.more_vert, color: Colors.white),
+            onSelected: _onMenuSelected,
+            itemBuilder: (context) => [
+              const PopupMenuItem(
+                value: 'pengaturan',
+                child: Row(
+                  children: [
+                    Icon(Icons.settings, color: Colors.grey),
+                    SizedBox(width: 8),
+                    Text('Pengaturan'),
+                  ],
+                ),
+              ),
+              const PopupMenuItem(
+                value: 'profil',
+                child: Row(
+                  children: [
+                    Icon(Icons.person, color: Colors.grey),
+                    SizedBox(width: 8),
+                    Text('Menu Profil'),
+                  ],
+                ),
+              ),
+              const PopupMenuItem(
+                value: 'bantuan',
+                child: Row(
+                  children: [
+                    Icon(Icons.info_outline, color: Colors.grey),
+                    SizedBox(width: 8),
+                    Text('Bantuan'),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
       body: _pages[_currentIndex],
       bottomNavigationBar: SalomonBottomBar(
@@ -84,7 +150,7 @@ class _HomePageState extends State<HomePage> {
             title: const Text("P8"),
             selectedColor: Colors.deepPurple,
           ),
-          SalomonBottomBarItem(   // ← TAMBAH INI
+          SalomonBottomBarItem(
             icon: const Icon(Icons.calendar_month),
             title: const Text("P9"),
             selectedColor: Colors.indigo,
