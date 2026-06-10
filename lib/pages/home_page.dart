@@ -77,7 +77,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("UTS Mobile Programming"),
+        title: const Text("Dashboard"),
         backgroundColor: Colors.blue,
         foregroundColor: Colors.white,
         actions: [
