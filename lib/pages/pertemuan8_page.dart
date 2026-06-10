@@ -107,8 +107,10 @@ class _Pertemuan8PageState extends State<Pertemuan8Page> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('OK',
-                style: TextStyle(color: Color(0xFF6A0DAD), fontWeight: FontWeight.bold)),
+            child: const Text(
+              'OK',
+              style: TextStyle(color: Color(0xFF6A0DAD), fontWeight: FontWeight.bold),
+            ),
           ),
         ],
       ),
@@ -126,8 +128,9 @@ class _Pertemuan8PageState extends State<Pertemuan8Page> {
               style: const TextStyle(fontSize: 13, color: Colors.black87),
               children: [
                 TextSpan(
-                    text: '$label: ',
-                    style: const TextStyle(fontWeight: FontWeight.bold)),
+                  text: '$label: ',
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
                 TextSpan(text: value),
               ],
             ),
@@ -152,14 +155,15 @@ class _Pertemuan8PageState extends State<Pertemuan8Page> {
                 const Text(
                   'Informasi Mahasiswa',
                   style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF6A0DAD)),
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF6A0DAD),
+                  ),
                 ),
                 const Divider(color: Color(0xFF6A0DAD)),
                 const SizedBox(height: 12),
 
-                // ✅ BARU: Nama
+                // Nama
                 _label(Icons.person, 'Nama'),
                 TextField(
                   controller: _namaController,
@@ -170,7 +174,7 @@ class _Pertemuan8PageState extends State<Pertemuan8Page> {
                 ),
                 const SizedBox(height: 16),
 
-                // ✅ BARU: NIM
+                // NIM
                 _label(Icons.badge, 'NIM'),
                 TextField(
                   controller: _nimController,
@@ -187,7 +191,8 @@ class _Pertemuan8PageState extends State<Pertemuan8Page> {
                   optionsBuilder: (TextEditingValue val) {
                     if (val.text.isEmpty) return const Iterable<String>.empty();
                     return _daftarUniversitas.where(
-                        (e) => e.toLowerCase().contains(val.text.toLowerCase()));
+                      (e) => e.toLowerCase().contains(val.text.toLowerCase()),
+                    );
                   },
                   onSelected: (val) {
                     setState(() => _universitasController.text = val);
@@ -209,7 +214,8 @@ class _Pertemuan8PageState extends State<Pertemuan8Page> {
                   optionsBuilder: (TextEditingValue val) {
                     if (val.text.isEmpty) return const Iterable<String>.empty();
                     return _daftarJurusan.where(
-                        (e) => e.toLowerCase().contains(val.text.toLowerCase()));
+                      (e) => e.toLowerCase().contains(val.text.toLowerCase()),
+                    );
                   },
                   onSelected: (val) {
                     setState(() => _jurusanController.text = val);
@@ -225,13 +231,15 @@ class _Pertemuan8PageState extends State<Pertemuan8Page> {
                 ),
                 const SizedBox(height: 16),
 
-                // Spinner Jenjang
+                // Dropdown Jenjang
+                _label(Icons.trending_up, 'Jenjang'),
                 DropdownButtonFormField<String>(
                   value: _selectedJenjang,
                   hint: const Text('Pilih jenjang pendidikan'),
                   decoration: InputDecoration(
                     border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8)),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
                   ),
                   items: _daftarJenjang
                       .map((e) => DropdownMenuItem(value: e, child: Text(e)))
@@ -240,13 +248,15 @@ class _Pertemuan8PageState extends State<Pertemuan8Page> {
                 ),
                 const SizedBox(height: 16),
 
-                // Spinner Tahun Masuk
+                // Dropdown Tahun Masuk
+                _label(Icons.calendar_month, 'Tahun Masuk'),
                 DropdownButtonFormField<String>(
                   value: _selectedTahunMasuk,
                   hint: const Text('Pilih tahun masuk'),
                   decoration: InputDecoration(
                     border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8)),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
                   ),
                   items: _daftarTahunMasuk
                       .map((e) => DropdownMenuItem(value: e, child: Text(e)))
@@ -264,14 +274,16 @@ class _Pertemuan8PageState extends State<Pertemuan8Page> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF6A0DAD),
                       shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(25)),
+                        borderRadius: BorderRadius.circular(25),
+                      ),
                     ),
                     child: const Text(
                       'Simpan Data',
                       style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold),
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ),
@@ -290,9 +302,13 @@ class _Pertemuan8PageState extends State<Pertemuan8Page> {
         children: [
           Icon(icon, color: const Color(0xFF6A0DAD), size: 18),
           const SizedBox(width: 6),
-          Text(text,
-              style: const TextStyle(
-                  color: Color(0xFF6A0DAD), fontWeight: FontWeight.w500)),
+          Text(
+            text,
+            style: const TextStyle(
+              color: Color(0xFF6A0DAD),
+              fontWeight: FontWeight.w500,
+            ),
+          ),
         ],
       ),
     );
