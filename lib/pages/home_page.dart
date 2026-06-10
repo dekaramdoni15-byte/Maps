@@ -19,6 +19,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   int _currentIndex = 0;
+  bool _fabExpanded = false;
 
   late final List<Widget> _pages;
 
@@ -63,6 +64,13 @@ class _HomePageState extends State<HomePage> {
         );
         break;
     }
+  }
+
+  void _onFabAction(String action) {
+    setState(() => _fabExpanded = false);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('$action diklik')),
+    );
   }
 
   @override
@@ -112,13 +120,28 @@ class _HomePageState extends State<HomePage> {
         ],
       ),
       body: _pages[_currentIndex],
+      floatingActionButton: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          if (_fabExpanded) ...[
+            _fabOption(Icons.add, 'Tambah', Colors.green, () => _onFabAction('Tambah')),
+            const SizedBox(height: 8),
+            _fabOption(Icons.edit, 'Edit', Colors.blue, () => _onFabAction('Edit')),
+            const SizedBox(height: 8),
+            _fabOption(Icons.delete, 'Hapus', Colors.red, () => _onFabAction('Hapus')),
+            const SizedBox(height: 8),
+          ],
+          FloatingActionButton(
+            onPressed: () => setState(() => _fabExpanded = !_fabExpanded),
+            backgroundColor: Colors.blue,
+            child: Icon(_fabExpanded ? Icons.close : Icons.add, color: Colors.white),
+          ),
+        ],
+      ),
       bottomNavigationBar: SalomonBottomBar(
         currentIndex: _currentIndex,
-        onTap: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
-        },
+        onTap: (index) => setState(() => _currentIndex = index),
         items: [
           SalomonBottomBarItem(
             icon: const Icon(Icons.list),
@@ -162,6 +185,30 @@ class _HomePageState extends State<HomePage> {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _fabOption(IconData icon, String label, Color color, VoidCallback onTap) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(8),
+            boxShadow: [BoxShadow(color: Colors.black26, blurRadius: 4)],
+          ),
+          child: Text(label, style: const TextStyle(fontWeight: FontWeight.w500)),
+        ),
+        const SizedBox(width: 8),
+        FloatingActionButton.small(
+          heroTag: label,
+          onPressed: onTap,
+          backgroundColor: color,
+          child: Icon(icon, color: Colors.white, size: 18),
+        ),
+      ],
     );
   }
 }
