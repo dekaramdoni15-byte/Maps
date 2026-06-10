@@ -39,6 +39,59 @@ class ListPage extends StatelessWidget {
     }
   }
 
+  void _showContextMenu(BuildContext context, int index, Offset position) async {
+    final item = _data[index];
+    await showMenu(
+      context: context,
+      position: RelativeRect.fromLTRB(position.dx, position.dy, position.dx, position.dy),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      items: [
+        PopupMenuItem(
+          child: const Row(
+            children: [
+              Icon(Icons.edit, color: Colors.blue),
+              SizedBox(width: 12),
+              Text('Edit Pertemuan'),
+            ],
+          ),
+          onTap: () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('Edit ${item['title']}')),
+            );
+          },
+        ),
+        PopupMenuItem(
+          child: const Row(
+            children: [
+              Icon(Icons.delete, color: Colors.red),
+              SizedBox(width: 12),
+              Text('Hapus Pertemuan'),
+            ],
+          ),
+          onTap: () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('Hapus ${item['title']}')),
+            );
+          },
+        ),
+        PopupMenuItem(
+          child: const Row(
+            children: [
+              Icon(Icons.share, color: Colors.green),
+              SizedBox(width: 12),
+              Text('Bagikan'),
+            ],
+          ),
+          onTap: () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('Bagikan ${item['title']}')),
+            );
+          },
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return GridView.builder(
@@ -59,6 +112,9 @@ class ListPage extends StatelessWidget {
               context,
               MaterialPageRoute(builder: (_) => _getPage(index)),
             );
+          },
+          onLongPressStart: (details) {
+            _showContextMenu(context, index, details.globalPosition);
           },
           child: Card(
             elevation: 3,
