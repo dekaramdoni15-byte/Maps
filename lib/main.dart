@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:uts/pages/home_page.dart';
+import 'package:uts/pages/pertemuan10_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -17,7 +17,7 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
         useMaterial3: true,
       ),
-      home: const HomePage(),
+      home: const Pertemuan10Page(),
     );
   }
 }
